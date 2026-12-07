@@ -10,10 +10,11 @@ import sys
 import django
 import random
 from datetime import datetime, timedelta
+from pathlib import Path
 from django.utils import timezone
 
-# 设置Django环境
-sys.path.append('/Users/lukachihanbao/GraduationProject/ShieldHome/backend')
+# 设置Django环境（相对仓库根目录，避免依赖本机路径）
+sys.path.append(str(Path(__file__).resolve().parents[2] / 'backend'))
 os.environ['DJANGO_SETTINGS_MODULE'] = 'config.settings'
 django.setup()
 

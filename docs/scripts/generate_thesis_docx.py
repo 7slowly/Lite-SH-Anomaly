@@ -11,10 +11,13 @@ from docx.enum.style import WD_STYLE_TYPE
 from docx.oxml.ns import qn
 import re
 import os
+from pathlib import Path
+
+DOCS_DIR = Path(__file__).resolve().parent.parent
 
 # 读取毕业论文内容
-input_path = "/Users/lukachihanbao/GraduationProject/Lite-SH-Anomaly/docs/毕业论文完整稿.md"
-output_path = "/Users/lukachihanbao/GraduationProject/Lite-SH-Anomaly/docs/毕业论文.docx"
+input_path = DOCS_DIR / 'thesis' / '毕业论文完整稿.md'
+output_path = DOCS_DIR / 'thesis' / '毕业论文.docx'
 
 with open(input_path, 'r', encoding='utf-8') as f:
     content = f.read()

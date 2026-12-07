@@ -66,7 +66,7 @@ flowchart LR
 
 ## 快速开始
 
-需要 Python 3.10+、Node.js 18+，以及本机 MySQL（默认库名 `Anomaly`，连接配置见 [backend/config/settings.py](backend/config/settings.py)）。
+需要 Python 3.10+、Node.js 18+，以及本机 MySQL。数据库与密钥通过环境变量配置（`DB_NAME`、`DB_USER`、`DB_PASSWORD`、`DB_HOST`、`DB_PORT`、`DJANGO_SECRET_KEY`，见 [backend/config/settings.py](backend/config/settings.py)），仓库中不保存凭据。
 
 ```bash
 # 后端 · http://localhost:8000

@@ -8,13 +8,16 @@ from docx.shared import Pt, Cm, RGBColor, Inches
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml.ns import qn
 import re
+from pathlib import Path
 
-# 参考论文路径（用于获取样式）
-reference_path = "/Users/lukachihanbao/Documents/刘燊林-基于深度神经网络的农业病虫害智能识别系统-终稿.docx"
+DOCS_DIR = Path(__file__).resolve().parent.parent
+
+# 参考论文路径（用于获取样式，模板请自行放置）
+reference_path = DOCS_DIR / 'templates' / 'reference.docx'
 # 毕业论文内容
-thesis_path = "/Users/lukachihanbao/GraduationProject/Lite-SH-Anomaly/docs/毕业论文完整稿.md"
+thesis_path = DOCS_DIR / 'thesis' / '毕业论文完整稿.md'
 # 输出路径
-output_path = "/Users/lukachihanbao/GraduationProject/Lite-SH-Anomaly/docs/毕业论文_完整版.docx"
+output_path = DOCS_DIR / 'thesis' / '毕业论文_完整版.docx'
 
 # 读取参考论文以获取样式
 ref_doc = Document(reference_path)

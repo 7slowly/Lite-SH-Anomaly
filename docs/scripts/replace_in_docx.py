@@ -8,14 +8,17 @@ from docx import Document
 from docx.shared import Pt, Cm
 import re
 import copy
+from pathlib import Path
 
-# 参考论文路径（模板）
-reference_path = "/Users/lukachihanbao/Documents/刘燊林-基于深度神经网络的农业病虫害智能识别系统-终稿.docx"
+DOCS_DIR = Path(__file__).resolve().parent.parent
+
+# 参考论文路径（模板，请自行放置）
+reference_path = DOCS_DIR / 'templates' / 'reference.docx'
 # 输出路径
-output_path = "/Users/lukachihanbao/GraduationProject/ShieldHome/docs/毕业论文_替换版.docx"
+output_path = DOCS_DIR / 'thesis' / '毕业论文_替换版.docx'
 
 # 读取毕业论文完整内容
-thesis_path = "/Users/lukachihanbao/GraduationProject/ShieldHome/docs/毕业论文完整稿.md"
+thesis_path = DOCS_DIR / 'thesis' / '毕业论文完整稿.md'
 with open(thesis_path, 'r', encoding='utf-8') as f:
     thesis_content = f.read()
 
